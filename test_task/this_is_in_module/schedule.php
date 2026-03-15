@@ -23,7 +23,7 @@ class ScheduleTable extends DataManager
 			(new Reference(
 				'DOCTOR',
 				 ElementVddoctorsTable::class,
-				  Join::on('this.DOCTOR_ID', 'ref.ID'))
+				  Join::on('this.UF_DOCTOR_ID', 'ref.ID'))
 			),
 			(new Fields\IntegerField('UF_START'))
 				->configureTitle('Минуты начала'),
@@ -38,10 +38,11 @@ class ScheduleTable extends DataManager
 			(new Reference(
 				'ADDRESS',
 				ElementVdaddressesTable::class,
-				Join::on('this.ADDRESS_ID', 'ref.ID'))
+				Join::on('this.UF_ADDRESS_ID', 'ref.ID'))
 			),
 		];
 	}
+
 
 	// вообще это не обязательно, но мой генератор сделал, а на текстовое у меня только три часа
 	public static function getHighloadBlock()
