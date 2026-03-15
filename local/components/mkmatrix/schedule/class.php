@@ -147,7 +147,9 @@ class Schedule extends CBitrixComponent implements Controllerable, Errorable {
 			$schedule[$dayName]['slots'][] = [
 				'start'   => $start,
 				'end'     => $end,
+				'doctor' => $row["UF_DOCTOR_ID"],
 				'doctorName'  => $row['DOCTOR_NAME']   ?? '—',
+				'cabinet' => $row["UF_ADDRESS_ID"],
 				'cabinetName' => $row['ADDRESS_NAME']  ?? '—',
 			];
 		}
@@ -162,12 +164,6 @@ class Schedule extends CBitrixComponent implements Controllerable, Errorable {
 	 */
 	public function configureActions(): array {
 		return [
-			'getSchedule' => [
-				'prefilters' => [
-					new Csrf(),
-					new Authentication(),
-				],
-			],
 			'saveSchedule' => [
 				'prefilters' => [
 					new Csrf(),
@@ -176,11 +172,6 @@ class Schedule extends CBitrixComponent implements Controllerable, Errorable {
 			],
 		];
 	}
-
-	public function getScheduleAction() {
-		return $this->schedule2JSarray($this->getSchedule());
-	}
-
 
 	public function saveScheduleAction($schedule) {
 		include $_SERVER["DOCUMENT_ROOT"]."/test_task/this_is_in_module/schedule.php";
@@ -240,11 +231,8 @@ class Schedule extends CBitrixComponent implements Controllerable, Errorable {
 						throw new Exception("Некорректное время для дня $dayName: {$slot['start']}–{$slot['end']}");
 					}
 
-
 					unset($obj);
 					$obj = null;
-
-
 					foreach ($scheduleByDays[$dayNum] as $item) {
 						// $checkDay = $item["DAY"] == $dayNum;
 						$checkStart = $item["UF_START"] == $startMin;

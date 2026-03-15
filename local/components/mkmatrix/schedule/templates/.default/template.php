@@ -111,7 +111,7 @@
 								id="modal-doctor"
 								class="w-full px-3 py-2.5 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-blue-500"
 							>
-								<option value="0">Выберите врача</option>
+								<!-- <option value="0">Выберите врача</option> -->
 								<? foreach ($arResult["DOCTORS"] as $key => $value): ?>
 									<option value="<?= $value["ID"] ?>">
 										<?= $value["NAME"] ?>
@@ -125,7 +125,7 @@
 								id="modal-cabinet"
 								class="w-full px-3 py-2.5 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-blue-500"
 							>
-								<option value="0">Выберите кабинет</option>
+								<!-- <option value="0">Выберите кабинет</option> -->
 								<? foreach ($arResult["ADDRESSES"] as $key => $value): ?>
 									<option value="<?= $value["ID"] ?>">
 										<?= $value["NAME"] ?>
@@ -156,10 +156,7 @@
 </div>
 
 <script>
-let schedule = <?= json_encode($arResult["JS_SCHEDULE"], JSON_PARTIAL_OUTPUT_ON_ERROR) ?>;
-
-const daysOfWeek = Object.keys(schedule);
-
-
-renderDays();
+	let schedule = <?= json_encode($arResult["JS_SCHEDULE"], JSON_PARTIAL_OUTPUT_ON_ERROR) ?>;
+	const daysOfWeek = Object.keys(schedule);
+	renderDays();
 </script>
